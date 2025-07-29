@@ -28,7 +28,7 @@ alias emacs="emacsclient --quiet --create-frame --alternate-editor emacs"
 
 ## License
 
-[ISC](https://opensource.org/licenses/ISC)
+[ISC]: (https://opensource.org/licenses/ISC)
 [brave]: http://www.braveclojure.com/
 [homebrew]: https://formulae.brew.sh/cask/emacs-app#default
 [emacs]: https://www.gnu.org/software/emacs/
