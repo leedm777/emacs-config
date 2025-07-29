@@ -165,6 +165,15 @@
 (use-package magit
   :bind ("C-x g" . magit-status))
 
+;; I tried js2-mode, but it was slow and failed to parse BigInt literals :-/
+;; (use-package js2-mode
+;;   :mode ("\\.[cm]?js\\'"))
+
+;;
+;; js-mode for the extra Node.js file extensions
+;;
+(add-to-list 'auto-mode-alist '("\\.[cm]js\\'" . js-mode))
+
 ;;
 ;; Various modes
 ;;
@@ -187,8 +196,6 @@
 (use-package gitignore-mode
   :ensure git-modes
   :defer t)
-(use-package js2-mode
-  :mode ("\\.[cm]?js\\'"))
 (use-package markdown-mode
   :mode "\\.md\\'"
   :config (setq markdown-asymmetric-header t))
