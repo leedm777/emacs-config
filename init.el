@@ -205,6 +205,8 @@
   :mode "\\.php\\'")
 (use-package yaml-mode
   :mode "\\.ya?ml\\'")
+(use-package elixir-mode
+  :mode "\\.exs?\\'")
 
 ;;
 ;; Trying server mode again
