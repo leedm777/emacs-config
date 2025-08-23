@@ -230,6 +230,7 @@
  '(apropos-do-all t)
  '(backup-directory-alist '((".*" . "~/.emacs.d/backups")))
  '(column-number-mode t)
+ '(confirm-nonexistent-file-or-buffer nil)
  '(create-lockfiles nil)
  '(cursor-type 'bar)
  '(delete-selection-mode t)
