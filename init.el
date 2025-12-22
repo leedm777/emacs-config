@@ -43,6 +43,11 @@
 (select-frame-set-input-focus (selected-frame))
 
 ;;
+;; Auto-save when losing focus
+;;
+(add-hook 'focus-out-hook (lambda () (save-some-buffers t)))
+
+;;
 ;; And ligatures
 ;;
 (use-package ligature
