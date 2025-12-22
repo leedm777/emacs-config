@@ -26,6 +26,29 @@
 ;;   :hook (after-init . benchmark-init/deactivate))
 
 ;;
+;; Setup grammars for treesit
+;;
+(use-package
+  emacs
+  :ensure nil
+  :config
+
+  ;; Should use:
+  ;; (mapc #'treesit-install-language-grammar (mapcar #'car treesit-language-source-alist))
+  ;; at least once per installation or while changing this list
+  (setopt treesit-language-source-alist
+          '((heex "https://github.com/phoenixframework/tree-sitter-heex")
+            (elixir "https://github.com/elixir-lang/tree-sitter-elixir"))))
+
+(use-package
+  eglot
+  :ensure nil
+  :hook
+  (elixir-ts-mode . eglot-ensure)
+  :config
+  (add-to-list 'eglot-server-programs '((elixir-ts-mode heex-ts-mode elixir-mode) . ("elixir-ls"))))
+
+;;
 ;; Still a fan of Solarized...
 ;;
 (use-package solarized-theme
@@ -210,7 +233,7 @@
   :mode "\\.php\\'")
 (use-package yaml-mode
   :mode "\\.ya?ml\\'")
-(use-package elixir-mode
+(use-package elixir-ts-mode
   :mode "\\.exs?\\'")
 
 ;;
