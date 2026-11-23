@@ -236,6 +236,10 @@
   :mode "\\.ya?ml\\'")
 (use-package elixir-ts-mode
   :mode "\\.exs?\\'")
+(use-package ssh-config-mode
+  :ensure t
+  :mode (("/\\.ssh/authorized_keys\\'" . ssh-authorized-keys-mode)
+         ("/authorized_keys2?\\'" . ssh-authorized-keys-mode)))
 
 ;;
 ;; Trying server mode again
