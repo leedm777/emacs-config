@@ -226,6 +226,7 @@
   :defer t)
 (use-package markdown-mode
   :mode "\\.md\\'"
+  :init (setq markdown-command "cmark-gfm --extension table --extension strikethrough --extension tasklist")
   :config (setq markdown-asymmetric-header t))
 (use-package markdown-toc
   :defer t)
