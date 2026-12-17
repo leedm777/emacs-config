@@ -65,6 +65,16 @@
 ;;
 (select-frame-set-input-focus (selected-frame))
 
+;; and fix for emacsclient on macOS
+(defun my/bring-emacs-to-front ()
+  (when (eq system-type 'darwin)
+    (start-process "bring-emacs-to-front" nil
+                   "osascript" "-e" "tell application \"Emacs\" to activate")))
+
+(add-hook 'window-setup-hook #'my/bring-emacs-to-front)
+(add-hook 'server-after-make-frame-hook #'my/bring-emacs-to-front)
+
+
 ;;
 ;; Auto-save when losing focus
 ;;
